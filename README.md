@@ -356,3 +356,29 @@ void startupSequence() {
 ```
 **Penjelasan:**
 Berjalan sekali saat sistem nyala. Menampilkan judul di LCD, menyalakan LED secara bergantian (*sweep*) Hijau -> Kuning -> Merah, dan menyalakan buzzer 2x. Ini berfungsi sebagai indikator kosmetik sekaligus *self-test* semua lampu dan bunyi.
+
+---
+
+## VIII. Cara Menjalankan (Instalasi & Upload)
+
+1. **Persiapan Hardware**: Rangkai semua komponen sesuai dengan Skema Rangkaian di Bagian IV dan V. Colokkan kabel USB dari Arduino Uno ke Komputer/Laptop.
+2. **Install Library**: 
+   - Buka aplikasi **Arduino IDE**.
+   - Buka menu **Sketch** -> **Include Library** -> **Manage Libraries...**
+   - Cari dan install library `LiquidCrystal I2C` (oleh Frank de Brabander).
+3. **Upload Kode**:
+   - Buka file `03_Smart_Parking.ino` di Arduino IDE.
+   - Buka menu **Tools**, pastikan **Board** diset ke `Arduino Uno`.
+   - Pastikan **Port** sudah terpilih (sesuai port USB yang terhubung).
+   - Klik tombol **Upload** (tombol panah ke kanan) dan tunggu hingga muncul pesan *"Done uploading"*.
+
+## IX. Troubleshooting (Pemecahan Masalah)
+
+Beberapa masalah yang mungkin terjadi saat praktikum dan cara mengatasinya:
+- **Teks LCD tidak muncul / hanya tampil blok hitam**: Putar perlahan sekrup potensiometer (warna biru) di bagian belakang modul I2C menggunakan obeng plus kecil untuk mengatur kontras layar hingga tulisan terlihat jelas.
+- **Jarak selalu menunjukkan angka 999 cm**: Pastikan kabel pin TRIG dan ECHO tidak terbalik pemasangannya. Pastikan juga objek tidak berada terlalu dekat (menempel pada sensor) atau di luar jangkauan (lebih dari 4 meter).
+- **LCD tidak menyala sama sekali (Error I2C)**: Alamat modul I2C Anda mungkin berbeda. Ubah baris `LiquidCrystal_I2C lcd(0x27, 16, 2);` menjadi `LiquidCrystal_I2C lcd(0x3F, 16, 2);` lalu upload ulang.
+
+## X. Kesimpulan Praktikum
+
+Melalui proyek praktikum Sistem Parkir Cerdas ini, kelompok berhasil mengintegrasikan beberapa komponen elektronika dasar (Sensor Ultrasonik, LCD I2C, Buzzer, Modul Traffic Light, dan Push Button) untuk bekerja secara harmonis. Penggunaan fungsi `map()` terbukti sangat efektif untuk menghasilkan respons sistem alarm (buzzer) yang dinamis layaknya sensor parkir mundur pada kendaraan modern. Fitur *State Machine* juga berhasil diaplikasikan untuk fungsi *mute* peringatan, memberikan pengalaman pengguna yang lebih interaktif dan realistis.

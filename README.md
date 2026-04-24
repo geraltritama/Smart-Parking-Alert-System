@@ -3,10 +3,10 @@
 **Mata Kuliah:** Praktikum EIS  
 **Anggota Kelompok:**  
 1. Geral Tritama Wahyuady (2410631170070)
-2. Nugraha Adani
-3. Dwiyandra Raysha Putra Syawal
+2. Nugraha Adani(2410631170098)
+3. Dwiyandra Raysha Putra Syawal(2410631170069)
 4. Andhika Subagja ( 2410631170008) 
-5. Ananda Fahrizal Assidiq (2410631170007  
+5. Ananda Fahrizal Assidiq (2410631170007) 
 
 ---
 
